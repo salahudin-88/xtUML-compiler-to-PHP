@@ -1,0 +1,482 @@
+{
+  "domain": "Perpustakaan",
+  "namespace": "Generated\\Perpustakaan",
+  "types": [
+    {
+      "name": "StatusBuku",
+      "kind": "enum",
+      "cases": [
+        {
+          "name": "Tersedia",
+          "value": "tersedia"
+        },
+        {
+          "name": "Dipinjam",
+          "value": "dipinjam"
+        },
+        {
+          "name": "Dipesan",
+          "value": "dipesan"
+        }
+      ]
+    },
+    {
+      "name": "StatusPeminjaman",
+      "kind": "enum",
+      "cases": [
+        {
+          "name": "Aktif",
+          "value": "aktif"
+        },
+        {
+          "name": "Dikembalikan",
+          "value": "dikembalikan"
+        },
+        {
+          "name": "Terlambat",
+          "value": "terlambat"
+        },
+        {
+          "name": "Dibatalkan",
+          "value": "dibatalkan"
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "Orang",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "nama",
+          "type": "string"
+        },
+        {
+          "name": "surel",
+          "type": "string"
+        },
+        {
+          "name": "aktif",
+          "type": "bool"
+        }
+      ],
+      "operations": [
+        {
+          "name": "namaLengkap",
+          "parameters": [
+            {
+              "name": "sapaan",
+              "type": "string",
+              "nullable": true
+            }
+          ],
+          "returnType": "string"
+        }
+      ]
+    },
+    {
+      "name": "Anggota",
+      "superclass": "Orang",
+      "attributes": [
+        {
+          "name": "nomorAnggota",
+          "type": "string"
+        },
+        {
+          "name": "tanggalBergabung",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Pustakawan",
+      "superclass": "Orang",
+      "attributes": [
+        {
+          "name": "nomorPegawai",
+          "type": "string"
+        },
+        {
+          "name": "kelolaKoleksi",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "Buku",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "isbn",
+          "type": "string"
+        },
+        {
+          "name": "judul",
+          "type": "string"
+        },
+        {
+          "name": "tahunTerbit",
+          "type": "int"
+        },
+        {
+          "name": "status",
+          "type": "StatusBuku"
+        },
+        {
+          "name": "subjek",
+          "type": "array",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Penulis",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "nama",
+          "type": "string"
+        },
+        {
+          "name": "biografi",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Peminjaman",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "status",
+          "type": "StatusPeminjaman"
+        },
+        {
+          "name": "tanggalPeminjaman",
+          "type": "string"
+        },
+        {
+          "name": "batasPengembalian",
+          "type": "string"
+        },
+        {
+          "name": "tanggalPengembalian",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "denda",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "CabangPerpustakaan",
+      "attributes": [
+        {
+          "name": "kodeCabang",
+          "type": "string"
+        },
+        {
+          "name": "nama",
+          "type": "string"
+        },
+        {
+          "name": "alamat",
+          "type": "string"
+        },
+        {
+          "name": "sedangBuka",
+          "type": "bool"
+        }
+      ]
+    }
+  ],
+  "associations": [
+    {
+      "name": "AnggotaPeminjaman",
+      "relationshipId": "R1",
+      "participants": [
+        {
+          "class": "Anggota",
+          "role": "anggota",
+          "multiplicity": "1"
+        },
+        {
+          "class": "Peminjaman",
+          "role": "daftarPeminjaman",
+          "multiplicity": "0..*"
+        }
+      ]
+    },
+    {
+      "name": "PustakawanPeminjaman",
+      "relationshipId": "R2",
+      "participants": [
+        {
+          "class": "Pustakawan",
+          "role": "pustakawan",
+          "multiplicity": "1"
+        },
+        {
+          "class": "Peminjaman",
+          "role": "peminjamanYangDikelola",
+          "multiplicity": "0..*"
+        }
+      ]
+    },
+    {
+      "name": "PenulisBuku",
+      "relationshipId": "R3",
+      "participants": [
+        {
+          "class": "Penulis",
+          "role": "penulis",
+          "multiplicity": "0..*"
+        },
+        {
+          "class": "Buku",
+          "role": "buku",
+          "multiplicity": "0..*"
+        }
+      ]
+    },
+    {
+      "name": "PeminjamanBukuCabang",
+      "relationshipId": "R4",
+      "participants": [
+        {
+          "class": "Peminjaman",
+          "role": "peminjaman",
+          "multiplicity": "1"
+        },
+        {
+          "class": "Buku",
+          "role": "buku",
+          "multiplicity": "1"
+        },
+        {
+          "class": "CabangPerpustakaan",
+          "role": "cabang",
+          "multiplicity": "0..1"
+        }
+      ]
+    }
+  ],
+  "stateMachines": [
+    {
+      "name": "SiklusPeminjaman",
+      "class": "Peminjaman",
+      "initialState": "Aktif",
+      "states": [
+        "Aktif",
+        "Dikembalikan",
+        "Terlambat",
+        "Dibatalkan"
+      ],
+      "transitions": [
+        {
+          "from": "Aktif",
+          "to": "Dikembalikan",
+          "event": "kembalikanBuku"
+        },
+        {
+          "from": "Aktif",
+          "to": "Terlambat",
+          "event": "tandaiTerlambat"
+        },
+        {
+          "from": "Terlambat",
+          "to": "Dikembalikan",
+          "event": "kembalikanBuku"
+        },
+        {
+          "from": "Aktif",
+          "to": "Dibatalkan",
+          "event": "batalkanPeminjaman"
+        }
+      ]
+    }
+  ],
+  "diagrams": {
+    "useCases": [
+      {
+        "name": "Cari buku",
+        "actor": "Anggota"
+      },
+      {
+        "name": "Pinjam buku",
+        "actor": "Anggota"
+      },
+      {
+        "name": "Kembalikan buku",
+        "actor": "Anggota"
+      },
+      {
+        "name": "Daftarkan buku",
+        "actor": "Pustakawan"
+      }
+    ],
+    "activities": [
+      {
+        "name": "Alur peminjaman buku",
+        "initial": "Mulai",
+        "nodes": [
+          {
+            "name": "Mulai",
+            "type": "initial"
+          },
+          {
+            "name": "Verifikasi keanggotaan",
+            "type": "action"
+          },
+          {
+            "name": "Buku tersedia?",
+            "type": "decision"
+          },
+          {
+            "name": "Buat peminjaman",
+            "type": "action"
+          },
+          {
+            "name": "Tampilkan buku tidak tersedia",
+            "type": "action"
+          },
+          {
+            "name": "Selesai",
+            "type": "final"
+          }
+        ],
+        "transitions": [
+          {
+            "from": "Mulai",
+            "to": "Verifikasi keanggotaan"
+          },
+          {
+            "from": "Verifikasi keanggotaan",
+            "to": "Buku tersedia?"
+          },
+          {
+            "from": "Buku tersedia?",
+            "to": "Buat peminjaman",
+            "label": "ya"
+          },
+          {
+            "from": "Buku tersedia?",
+            "to": "Tampilkan buku tidak tersedia",
+            "label": "tidak"
+          },
+          {
+            "from": "Buat peminjaman",
+            "to": "Selesai"
+          },
+          {
+            "from": "Tampilkan buku tidak tersedia",
+            "to": "Selesai"
+          }
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "name": "UrutanPeminjamanBuku",
+        "participants": [
+          "Anggota",
+          "Aplikasi Perpustakaan",
+          "Layanan Katalog",
+          "Layanan Peminjaman"
+        ],
+        "messages": [
+          {
+            "from": "Anggota",
+            "to": "Aplikasi Perpustakaan",
+            "message": "cariBuku()"
+          },
+          {
+            "from": "Aplikasi Perpustakaan",
+            "to": "Layanan Katalog",
+            "message": "cariBukuTersedia()"
+          },
+          {
+            "from": "Aplikasi Perpustakaan",
+            "to": "Layanan Peminjaman",
+            "message": "buatPeminjaman()"
+          },
+          {
+            "from": "Layanan Peminjaman",
+            "to": "Layanan Katalog",
+            "message": "tandaiBukuDipinjam()"
+          },
+          {
+            "from": "Aplikasi Perpustakaan",
+            "to": "Anggota",
+            "message": "tampilkanBatasPengembalian()"
+          }
+        ]
+      }
+    ],
+    "interactionOverviews": [
+      {
+        "name": "Ringkasan interaksi peminjaman buku",
+        "initial": "Mulai",
+        "nodes": [
+          {
+            "name": "Mulai",
+            "type": "initial"
+          },
+          {
+            "name": "UrutanPeminjamanBuku",
+            "type": "interaction",
+            "interaction": "UrutanPeminjamanBuku"
+          },
+          {
+            "name": "Buku tersedia?",
+            "type": "decision"
+          },
+          {
+            "name": "Peminjaman dibuat",
+            "type": "activityFinal"
+          },
+          {
+            "name": "Permintaan ditolak",
+            "type": "activityFinal"
+          }
+        ],
+        "transitions": [
+          {
+            "from": "Mulai",
+            "to": "UrutanPeminjamanBuku"
+          },
+          {
+            "from": "UrutanPeminjamanBuku",
+            "to": "Buku tersedia?"
+          },
+          {
+            "from": "Buku tersedia?",
+            "to": "Peminjaman dibuat",
+            "label": "ya"
+          },
+          {
+            "from": "Buku tersedia?",
+            "to": "Permintaan ditolak",
+            "label": "tidak"
+          }
+        ]
+      }
+    ]
+  }
+}
